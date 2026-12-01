@@ -219,6 +219,14 @@ vendor.usb.use_ffs_mtp=1
 sys.usb.mtp.batchcancel=1
 vendor.usb.rndis.func.name=rndis_bam
 
+# zram: set up by AOSP mmd after boot, not by swapon_all from the fstab.
+# 50% of RAM is mmd's own default and AOSP's recommendation
+# (source.android.com/docs/core/perf/mmd); lz4 decompresses much faster
+# than the kernel's default lzo-rle on the A53s.
+mmd.zram.enabled=true
+mmd.zram.size=50%
+mmd.zram.comp_algorithm=lz4
+
 # lmkd (3/4 GB, zram, multi-gen LRU). Picked from LineageOS trees of
 # 3-4 GB devices: kill_heaviest_task, swap_util_max and
 # swap_free_low_percentage as Motorola's mt6765, exynos9610 and sm6225

@@ -14,6 +14,11 @@ PRODUCT_VENDOR_PROPERTIES += \
     ro.vendor.hwc.drm.present_fence_not_reliable=true \
     vendor.hwc.drm.device=/dev/dri/card0
 
+# Incremental FS: the ACK kernel has CONFIG_INCREMENTAL_FS; lets Play and
+# adb install --incremental stream large apps while installing
+PRODUCT_VENDOR_PROPERTIES += \
+    ro.incremental.enable=yes
+
 # QRTR: the name service is in the kernel
 PRODUCT_COPY_FILES += \
     $(ACK_PATH)/init/zz-ack-qrtr.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/zz-ack-qrtr.rc

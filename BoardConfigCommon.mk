@@ -164,3 +164,6 @@ PRODUCT_VENDOR_MOVE_ENABLED := true
 
 # inherit from the proprietary version
 include vendor/motorola/sdm660-common/BoardConfigVendor.mk
+
+# Kernel 6.x (ACK): built outside of this tree, the device ships a prebuilt
+include $(PLATFORM_PATH)/ack/BoardConfigACK.mk

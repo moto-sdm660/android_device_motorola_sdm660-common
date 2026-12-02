@@ -27,3 +27,9 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
     ack_no_lineage_health \
     ack_no_livedisplay
+
+# Software KeyMint and gatekeeper (see BoardConfigACK.mk): the device must not
+# add the TZ ones (keymaster@3.0, gatekeeper@1.0) when it sets TARGET_KERNEL_ACK
+PRODUCT_PACKAGES += \
+    android.hardware.security.keymint-service.nonsecure \
+    com.android.hardware.gatekeeper.nonsecure

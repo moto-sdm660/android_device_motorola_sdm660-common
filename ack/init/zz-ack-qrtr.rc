@@ -1,0 +1,8 @@
+# The QRTR name service lives in the kernel (net/qrtr/ns.c) since 5.7. The
+# userspace qrtr-ns can't bind the control port there and just restarts in a
+# loop, so keep it from starting.
+service vendor.qrtr-ns /system/bin/true
+    override
+    class core
+    disabled
+    oneshot

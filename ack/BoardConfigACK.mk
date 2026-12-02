@@ -24,5 +24,6 @@ BOARD_KERNEL_CMDLINE += fbcon=map:9 loglevel=7
 # expects the behaviour of the real kernel and aborts with a fake 5.10)
 TARGET_PRODUCT_PROP := $(filter-out %/sdm660-common/product.prop,$(TARGET_PRODUCT_PROP))
 TARGET_PRODUCT_PROP += $(PLATFORM_PATH)/ack/product.prop
+TARGET_ODM_PROP += $(PLATFORM_PATH)/ack/odm.prop
 
 endif

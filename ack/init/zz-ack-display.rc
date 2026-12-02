@@ -1,0 +1,21 @@
+# The display goes through drm/msm (MDP5/DSI): there is no mdss, so keep the
+# Qualcomm composer and color services (which need /dev/graphics/fb0 and the
+# mdss ioctls) from starting. drm_hwcomposer composes instead.
+service vendor.hwcomposer-2-1 /system/bin/true
+    override
+    class hal
+    disabled
+    oneshot
+
+service display-color-hal-1-0 /system/bin/true
+    override
+    class hal
+    disabled
+    oneshot
+
+# RenderEngine renders with GL whatever the build.prop files say
+on early-init
+    setprop debug.renderengine.backend skiaglthreaded
+    setprop debug.hwui.renderer skiagl
+    # Priming the shader cache blocks the first frame ~50 s
+    setprop service.sf.prime_shader_cache 0

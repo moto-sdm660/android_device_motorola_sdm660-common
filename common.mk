@@ -27,6 +27,11 @@ $(call inherit-product, hardware/qcom-caf/common/common.mk)
 
 $(call inherit-product, vendor/motorola/sdm660-common/sdm660-common-vendor.mk)
 
+# Kernel 6.x (ACK)
+ifeq ($(TARGET_KERNEL_ACK),true)
+$(call inherit-product, device/motorola/sdm660-common/ack/ack.mk)
+endif
+
 # Overlays
 DEVICE_PACKAGE_OVERLAYS += \
     $(LOCAL_PATH)/overlay \

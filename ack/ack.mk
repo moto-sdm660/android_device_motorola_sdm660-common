@@ -1,0 +1,15 @@
+# Userspace for ACK (6.x) kernels, see BoardConfigACK.mk
+ACK_PATH := device/motorola/sdm660-common/ack
+
+# Display: KGSL renders with the Adreno blobs on the Qualcomm gralloc (ION),
+# drm/msm scans out, drm_hwcomposer composes
+PRODUCT_PACKAGES += \
+    com.android.hardware.graphics.composer.drm_hwcomposer \
+    vulkan.pastel
+
+PRODUCT_COPY_FILES += \
+    $(ACK_PATH)/init/zz-ack-display.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/zz-ack-display.rc
+
+PRODUCT_VENDOR_PROPERTIES += \
+    ro.vendor.hwc.drm.present_fence_not_reliable=true \
+    vendor.hwc.drm.device=/dev/dri/card0

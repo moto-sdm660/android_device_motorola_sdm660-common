@@ -22,3 +22,22 @@ Each device tree provides what depends on its SoC or its blobs:
   only on devices whose vendor blobs carry a Vulkan driver.
 * The boot control HAL, when the QTI one does not fit the device
   (payton uses its own AIDL HAL over the legacy bootctrl.qcom code).
+
+Kernel 6.12
+-----------
+
+A device can use the Android Common Kernel 6.12
+(github.com/moto-sdm660/android_kernel_google_common-6.12) instead of 4.19
+by setting `TARGET_KERNEL_ACK := true` in its device.mk, before inheriting
+common.mk, and shipping the kernel as a prebuilt (`TARGET_PREBUILT_KERNEL`).
+This tree then provides, under `ack/`:
+
+* the kernel command line and properties of that kernel, without the
+  4.19-only ones (lpm_levels, service_locator, the eBPF version override);
+* the display through drm/msm and drm_hwcomposer on the Qualcomm gralloc;
+* the fixes that follow from the 6.x kernel: the in-kernel QRTR name
+  service and the name of the Bluetooth UART;
+* placeholders for the health and LiveDisplay HALs, and software KeyMint and
+  gatekeeper, until the charger driver and qseecom are validated there.
+
+Devices that do not set the switch are unchanged.

@@ -26,3 +26,24 @@ install_symlink {
     installed_location: "lib/dsp",
     symlink_target: "/vendor/dsp",
 }
+
+// ACK kernels: the charger and fuel gauge driver is not validated yet, so
+// the Lineage health HAL never registers and system_server's watchdog kills
+// it while waiting for it.
+prebuilt_etc {
+    name: "ack_no_lineage_health",
+    src: "ack/no-lineage-health.txt",
+    vendor: true,
+    overrides: ["vendor.lineage.health-service.default"],
+}
+
+// ACK kernels: the display is drm/msm, not the Qualcomm SDM stack, so the
+// SDM LiveDisplay HAL aborts on start. It is declared in the VINTF manifest,
+// so system_server waits for it forever at the end of boot (user 0 never
+// unlocks and the setup wizard never shows).
+prebuilt_etc {
+    name: "ack_no_livedisplay",
+    src: "ack/no-livedisplay.txt",
+    vendor: true,
+    overrides: ["vendor.lineage.livedisplay-service.sdm"],
+}

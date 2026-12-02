@@ -1,0 +1,1 @@
+Placeholder: replaces vendor.lineage.health-service.default on ACK kernels until the charger driver is validated.

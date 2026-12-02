@@ -21,3 +21,9 @@ PRODUCT_COPY_FILES += \
 # Bluetooth: the UART has another name
 PRODUCT_COPY_FILES += \
     $(ACK_PATH)/init/zz-ack-bt.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/zz-ack-bt.rc
+
+# The health and LiveDisplay HALs need drivers the ACK kernel doesn't have
+# (yet): replace them
+PRODUCT_PACKAGES += \
+    ack_no_lineage_health \
+    ack_no_livedisplay

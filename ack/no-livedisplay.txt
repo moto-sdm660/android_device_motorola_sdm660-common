@@ -1,0 +1,1 @@
+Placeholder: replaces vendor.lineage.livedisplay-service.sdm on ACK kernels (no SDM display stack).

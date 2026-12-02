@@ -1,0 +1,10 @@
+# The Bluetooth UART is the msm_serial port ttyMSM1 (DT alias serial1), not
+# the msm_serial_hs ttyHS0 that the Qualcomm Bluetooth HAL opens. Link it, and
+# give the real node the ttyHS0 permissions (init's chown/chmod don't follow
+# links).
+on early-init
+    symlink /dev/ttyMSM1 /dev/ttyHS0
+
+on boot
+    chown bluetooth net_bt /dev/ttyMSM1
+    chmod 0660 /dev/ttyMSM1

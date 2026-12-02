@@ -17,3 +17,7 @@ PRODUCT_VENDOR_PROPERTIES += \
 # QRTR: the name service is in the kernel
 PRODUCT_COPY_FILES += \
     $(ACK_PATH)/init/zz-ack-qrtr.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/zz-ack-qrtr.rc
+
+# Bluetooth: the UART has another name
+PRODUCT_COPY_FILES += \
+    $(ACK_PATH)/init/zz-ack-bt.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/zz-ack-bt.rc

@@ -26,4 +26,8 @@ TARGET_PRODUCT_PROP := $(filter-out %/sdm660-common/product.prop,$(TARGET_PRODUC
 TARGET_PRODUCT_PROP += $(PLATFORM_PATH)/ack/product.prop
 TARGET_ODM_PROP += $(PLATFORM_PATH)/ack/odm.prop
 
+# Software KeyMint: the TZ keymaster needs /dev/qseecom, which is not validated
+# on the 6.12 kernel yet
+DEVICE_MANIFEST_FILE := $(filter-out %/keymaster_3.xml %/keymaster_4.xml,$(DEVICE_MANIFEST_FILE))
+
 endif

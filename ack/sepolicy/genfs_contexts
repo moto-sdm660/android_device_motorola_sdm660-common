@@ -16,3 +16,7 @@ genfscon sysfs /devices/platform/gpio-keys/wakeup                             u:
 
 # Shared memory of the remote file system service
 genfscon sysfs /devices/platform/85e00000.qcom,rmtfs_sharedmem                u:object_r:sysfs_uio:s0
+
+# PM660 RTC and its wakeup sources
+genfscon sysfs /devices/platform/soc/800f000.spmi/spmi-0/0-00/800f000.spmi:pmic@0:rtc@6000/rtc     u:object_r:sysfs_rtc:s0
+genfscon sysfs /devices/platform/soc/800f000.spmi/spmi-0/0-00/800f000.spmi:pmic@0:rtc@6000/wakeup  u:object_r:sysfs_wakeup:s0

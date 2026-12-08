@@ -1,0 +1,31 @@
+# Denials seen on the 6.12 (ACK) kernel that the 4.19 policy does not cover
+
+# Software gatekeeper registers its own shared secret instance. The AOSP type
+# is reserved to KeyMint (neverallow), so it gets a type of its own
+type gatekeeper_sharedsecret_service, service_manager_type;
+allow hal_gatekeeper_default gatekeeper_sharedsecret_service:service_manager add;
+allow keystore gatekeeper_sharedsecret_service:service_manager find;
+
+# The sysfs nodes of KGSL and of the display moved: they are labelled now,
+# give the readers back their access
+allow hal_memtrack_default sysfs_kgsl:file r_file_perms;
+allow hal_perf_default sysfs_graphics:file r_file_perms;
+allow hal_perf_default sysfs_graphics:dir r_dir_perms;
+allow hal_graphics_composer_default sysfs_graphics:dir r_dir_perms;
+allow hal_graphics_composer_default sysfs_graphics:file rw_file_perms;
+
+# The power HAL raises the priority of its threads
+allow hal_power_default self:capability sys_nice;
+
+# The camera HAL watches its calibration directory
+allow hal_camera_default vendor_data_file:dir watch;
+
+# keystore2 calls the software gatekeeper (its shared secret service)
+binder_call(keystore, hal_gatekeeper_default)
+
+# The software gatekeeper writes to /dev/kmsg
+dontaudit hal_gatekeeper_default kmsg_device:chr_file write;
+
+# init links the Bluetooth UART to ttyHS0 (zz-ack-bt.rc)
+allow vendor_init serial_device:lnk_file setattr;
+dontaudit vendor_init debugfs:lnk_file read;

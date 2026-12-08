@@ -1,0 +1,4 @@
+service vendor.qdservice /vendor/bin/qdservice
+    class late_start
+    user system
+    group system

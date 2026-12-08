@@ -1,0 +1,6 @@
+# Software KeyMint (see BoardConfigACK.mk): the AOSP context does not cover the ".nonsecure" binary
+/(vendor|system/vendor)/bin/hw/android\.hardware\.security\.keymint-service\.nonsecure  u:object_r:hal_keymint_default_exec:s0
+
+# The Bluetooth UART is ttyMSM1 on the 6.12 kernel (ttyHS0 on 4.19)
+/dev/ttyMSM1  u:object_r:serial_device:s0
+/(vendor|system/vendor)/bin/qdservice u:object_r:qdservice_exec:s0

@@ -343,8 +343,11 @@ PRODUCT_PACKAGES += \
     com.android.hardware.thermal
 
 # USB
+ifneq ($(TARGET_KERNEL_ACK),true)
 PRODUCT_PACKAGES += \
-    android.hardware.usb-service.qti \
+    android.hardware.usb-service.qti
+endif
+PRODUCT_PACKAGES += \
     android.hardware.usb.gadget-service.qti \
     init.qcom.usb.rc \
     init.qcom.usb.sh

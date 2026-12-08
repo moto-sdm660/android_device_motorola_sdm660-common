@@ -1,0 +1,14 @@
+cc_binary {
+    name: "qdservice",
+    vendor: true,
+    srcs: ["qdservice.cpp"],
+    shared_libs: [
+        "libbinder",
+        "libutils",
+    ],
+    cflags: [
+        "-Wall",
+        "-Werror",
+    ],
+    init_rc: ["vendor.qdservice.rc"],
+}

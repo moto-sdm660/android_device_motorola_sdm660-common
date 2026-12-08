@@ -33,3 +33,16 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     android.hardware.security.keymint-service.nonsecure \
     com.android.hardware.gatekeeper.nonsecure
+
+# USB: the Qualcomm IUsb HAL reads the port from /sys/class/typec, which the
+# kernel has no driver for (the PM660 charger does not register a port), so it
+# reports a port with no roles and Settings greys out the USB options. Use the
+# basic HAL, which reports a fixed device port; the gadget HAL stays the Qualcomm one
+PRODUCT_PACKAGES += \
+    android.hardware.usb-service.basic
+
+# The camera HAL (and mediacodec, widevine, mm-pp-daemon) look for
+# "display.qservice" on vndbinder. The Qualcomm HWC registers it, drm_hwcomposer
+# does not: without it the HAL waits five seconds, twice per open
+PRODUCT_PACKAGES += \
+    qdservice

@@ -1,0 +1,18 @@
+# sysfs paths of the 6.12 (ACK) kernel; the 4.19 ones are in sepolicy/vendor
+
+# SSR: msm-subsys is a platform device here, not /devices/virtual/msm_subsys
+genfscon sysfs /devices/platform/msm-subsys                                   u:object_r:sysfs_ssr:s0
+
+# PM660L LEDs and backlight (the spmi controller is 800f000.spmi, no "qcom,")
+genfscon sysfs /devices/platform/soc/800f000.spmi/spmi-0/0-03/800f000.spmi:pmic@3:pwm/leds        u:object_r:sysfs_leds:s0
+genfscon sysfs /devices/platform/soc/800f000.spmi/spmi-0/0-03/800f000.spmi:pmic@3:leds@d800       u:object_r:sysfs_leds:s0
+genfscon sysfs /class/backlight                                               u:object_r:sysfs_leds:s0
+
+# Display: the modes node is read by the perf HAL
+genfscon sysfs /devices/platform/soc/c900000.display-subsystem                u:object_r:sysfs_graphics:s0
+
+# Power key wakeup source
+genfscon sysfs /devices/platform/gpio-keys/wakeup                             u:object_r:sysfs_wakeup:s0
+
+# Shared memory of the remote file system service
+genfscon sysfs /devices/platform/85e00000.qcom,rmtfs_sharedmem                u:object_r:sysfs_uio:s0

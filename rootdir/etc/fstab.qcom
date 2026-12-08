@@ -20,5 +20,7 @@
 
 # Removeable
 /devices/platform/soc/c084000.sdhci/mmc_host*     auto               auto   defaults                                         wait,voldmanaged=sdcard1:auto,encryptable=userdata
+# The same controller with the 6.12 kernel
+/devices/platform/soc/c084000.mmc/mmc_host*        auto               auto   defaults                                         wait,voldmanaged=sdcard1:auto,encryptable=userdata
 /devices/platform/soc/c0a4900.sdhci/mmc_host*     auto               auto   defaults                                         wait,voldmanaged=sdcard1:auto
 /devices/*/xhci-hcd.*.auto/usb*          auto               auto   defaults                                         voldmanaged=usb:auto

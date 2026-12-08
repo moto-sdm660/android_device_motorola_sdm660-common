@@ -1,7 +1,7 @@
-# A crash of a subsystem (ADSP, modem, Venus, WLAN) has to restart that
-# subsystem. Left at the kernel default (SYSTEM) it reboots the whole phone: a
-# Messenger video call that crashes the ADSP hard reboots it. The Motorola
-# script that sets this (init.mmi.ramdump.rc) is not imported.
+# 4.19 kernel only. A crash of a subsystem (ADSP, modem, Venus, WLAN) has to
+# restart that subsystem. Left at the kernel default (SYSTEM) it reboots the
+# whole phone: a Messenger video call that crashes the ADSP hard reboots it.
+# The Motorola script that sets this (init.mmi.ramdump.rc) is not imported.
 on boot
     write /sys/bus/msm_subsys/devices/subsys0/restart_level RELATED
     write /sys/bus/msm_subsys/devices/subsys1/restart_level RELATED

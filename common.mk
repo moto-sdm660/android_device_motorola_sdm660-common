@@ -164,6 +164,13 @@ PRODUCT_COPY_FILES += \
 
 $(foreach f,$(wildcard $(LOCAL_PATH)/rootdir/etc/init/hw/*.rc),\
         $(eval PRODUCT_COPY_FILES += $(f):$(TARGET_COPY_OUT_VENDOR)/etc/init/hw/$(notdir $f)))
+# 4.19 kernel only. Straight in etc/init: init does not read etc/init/hw unless
+# a script imports the file.
+ifneq ($(TARGET_KERNEL_ACK),true)
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/rootdir/legacy/init.dataqti.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.dataqti.rc \
+    $(LOCAL_PATH)/rootdir/legacy/init.ssr.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.ssr.rc
+endif
 $(foreach f,$(wildcard $(LOCAL_PATH)/rootdir/bin/*.sh),\
         $(eval PRODUCT_COPY_FILES += $(f):$(TARGET_COPY_OUT_VENDOR)/bin/$(notdir $f)))
 

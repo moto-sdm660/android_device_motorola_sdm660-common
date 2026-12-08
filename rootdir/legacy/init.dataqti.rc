@@ -1,0 +1,5 @@
+# Tethering and DPM daemon: only on the 4.19 kernel. On the 6.12 kernel the USB
+# gadget has no rmnet function, so it exits at once and init restarts it every
+# five seconds.
+on post-fs-data
+    start vendor.dataqti

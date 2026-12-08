@@ -28,7 +28,6 @@
 #import /vendor/etc/init/hw/init.mmi.ramdump.rc
 import /vendor/etc/init/hw/init.qcom.usb.rc
 import /vendor/etc/init/hw/init.power.rc
-import /vendor/etc/init/hw/init.ssr.rc
 import /vendor/etc/init/hw/init.moto.rc
 import /vendor/etc/init/hw/init.${ro.boot.device}.rc
 
@@ -617,7 +616,7 @@ on post-fs-data
     mkdir /data/vendor/tui 0700 system drmrpc
 
     # QCRIL (vendor.qcrild/qcrild2 are started on sys.boot_completed below)
-    start vendor.dataqti
+    # vendor.dataqti is started by rootdir/legacy/init.dataqti.rc (4.19 only)
     start vendor.dataadpl
 
     # Setup folders for security

@@ -22,6 +22,10 @@ PRODUCT_COPY_FILES += \
 PRODUCT_COPY_FILES += \
     $(ACK_PATH)/init/zz-ack-bt.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/zz-ack-bt.rc
 
+# Hardware watchdog
+PRODUCT_COPY_FILES += \
+    $(ACK_PATH)/init/zz-ack-watchdog.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/zz-ack-watchdog.rc
+
 # The health and LiveDisplay HALs need drivers the ACK kernel doesn't have
 # (yet): replace them
 PRODUCT_PACKAGES += \

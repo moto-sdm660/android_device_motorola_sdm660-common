@@ -1,0 +1,5 @@
+# The 6.12 watchdog driver does not feed the hardware by itself. oneshot: a
+# kernel without it has no /dev/watchdog and the service just exits.
+service watchdogd /system/bin/watchdogd 10 20
+    class core
+    oneshot

@@ -1,0 +1,6 @@
+# The L2 SAW AVS interface (msm-4.19 does it in qcom,spm-v2) has to be enabled
+# for the OSM to really change the CPU frequency. Done in the middle of the
+# boot it makes the boot hang now and then, so the kernel leaves it alone and
+# it is written once the system is up.
+on property:sys.boot_completed=1
+    write /sys/module/clk_cpu_osm_660/parameters/l2_saw_avs 1

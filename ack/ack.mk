@@ -26,6 +26,10 @@ PRODUCT_COPY_FILES += \
 PRODUCT_COPY_FILES += \
     $(ACK_PATH)/init/zz-ack-watchdog.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/zz-ack-watchdog.rc
 
+# CPU frequency scaling: the SAW AVS interface, once the system is up
+PRODUCT_COPY_FILES += \
+    $(ACK_PATH)/init/zz-ack-saw.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/zz-ack-saw.rc
+
 # The health and LiveDisplay HALs need drivers the ACK kernel doesn't have
 # (yet): replace them
 PRODUCT_PACKAGES += \

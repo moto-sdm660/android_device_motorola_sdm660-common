@@ -29,3 +29,26 @@ dontaudit hal_gatekeeper_default kmsg_device:chr_file write;
 # init links the Bluetooth UART to ttyHS0 (zz-ack-bt.rc)
 allow vendor_init serial_device:lnk_file setattr;
 dontaudit vendor_init debugfs:lnk_file read;
+
+# --- Enforcing denials of the first 6.12 ROM boots ---
+
+# The camera HAL (its watchdog thread) reads a temperature node
+allow hal_camera_default sysfs:file r_file_perms;
+
+# The software KeyMint reads the serial number property
+get_prop(hal_keymint_default, serialno_prop)
+
+# The memtrack HAL walks /sys/class/kgsl/kgsl/proc/<pid>
+allow hal_memtrack_default sysfs_kgsl:dir r_dir_perms;
+
+# The power HAL sets the scheduling parameters of platform apps' threads
+allow hal_power_default platform_app:process setsched;
+
+# system_suspend (a platform domain, so no rule here) reads the stats of every
+# wakeup source: the ones left as plain sysfs need a sysfs_wakeup label by path
+# in genfs_contexts (the RTC and the power key have it already).
+
+# Motorola's init.qcom.rc mkdirs /data/vendor_de/power_supply_logger. Only vold
+# may write there (neverallow in vold.te), so the directory is not created: its
+# log is a loss we accept, do not report it
+dontaudit vendor_init vendor_userdir_file:dir write;

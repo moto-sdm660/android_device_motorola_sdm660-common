@@ -9,3 +9,7 @@ debug.gralloc.enable_fb_ubwc=0
 # vendor.prop turns framebuffer UBWC on for the 4.19 SDM composer; this is
 # the name gralloc and the composer read (vendor.gralloc.*, not debug.*)
 vendor.gralloc.enable_fb_ubwc=0
+# drm_hwcomposer puts a scaled layer on a plane at boot and mdp5 moves the
+# plane to the RGB0 pipe, which scans out black here; the plane keeps it until
+# the next modeset. Scale on the GPU so the plane never asks for a scaler.
+vendor.hwc.drm.scale_with_gpu=1

@@ -26,6 +26,9 @@ ifeq ($(TARGET_IGNORE_UNUSED),true)
 BOARD_KERNEL_CMDLINE += clk_ignore_unused pd_ignore_unused regulator_ignore_unused
 endif
 BOARD_KERNEL_CMDLINE += firmware_class.path=/vendor/firmware
+# Keep the cluster and system idle states off until the boot completes, as
+# lpm_levels.sleep_disabled=1 did on 4.19: zz-ack-cpuidle.rc releases them
+BOARD_KERNEL_CMDLINE += cpuidle_psci_domain.hold_domain_states=1
 # The splash framebuffer is Android's screen: keep the kernel console off it
 BOARD_KERNEL_CMDLINE += fbcon=map:9 loglevel=4
 

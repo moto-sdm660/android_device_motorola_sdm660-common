@@ -35,6 +35,10 @@ PRODUCT_COPY_FILES += \
 PRODUCT_COPY_FILES += \
     $(ACK_PATH)/init/zz-ack-saw.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/zz-ack-saw.rc
 
+# CPU idle: the cluster and system states, once the system is up
+PRODUCT_COPY_FILES += \
+    $(ACK_PATH)/init/zz-ack-cpuidle.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/zz-ack-cpuidle.rc
+
 # The health and LiveDisplay HALs need drivers the ACK kernel doesn't have
 # (yet): replace them
 PRODUCT_PACKAGES += \

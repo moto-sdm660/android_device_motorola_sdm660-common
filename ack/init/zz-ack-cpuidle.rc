@@ -1,0 +1,6 @@
+# The kernel boots with the cluster and system idle states held off
+# (cpuidle_psci_domain.hold_domain_states=1, as msm-4.19 booted with
+# lpm_levels.sleep_disabled=1): letting the SoC power down in the middle of
+# the boot hangs it. Release them once the system is up.
+on property:sys.boot_completed=1
+    write /sys/module/cpuidle_psci_domain/parameters/hold_domain_states N

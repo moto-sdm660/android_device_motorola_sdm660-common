@@ -27,10 +27,13 @@ Kernel 6.12
 -----------
 
 A device can use the Android Common Kernel 6.12
-(github.com/moto-sdm660/android_kernel_google_common-6.12) instead of 4.19
-by setting `TARGET_KERNEL_ACK := true` in its device.mk, before inheriting
-common.mk, and shipping the kernel as a prebuilt (`TARGET_PREBUILT_KERNEL`).
-This tree then provides, under `ack/`:
+(github.com/moto-sdm660/android_kernel_motorola_sdm660-6.12, checked out at
+kernel/motorola/sdm660-6.12) instead of 4.19 by setting
+`TARGET_KERNEL_ACK := true` in its device.mk, before inheriting common.mk.
+The kernel is built from source from gki_defconfig plus the fragment the
+device adds to `TARGET_KERNEL_CONFIG`, with its dtb appended
+(`BOARD_KERNEL_APPEND_DTBS`), and it also provides the userspace UAPI
+headers. This tree then provides, under `ack/`:
 
 * the kernel command line and properties of that kernel, without the
   4.19-only ones (lpm_levels, service_locator, the eBPF version override);

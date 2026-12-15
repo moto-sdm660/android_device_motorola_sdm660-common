@@ -1,17 +1,18 @@
 # Kernels based on the Android Common Kernel (6.x). A device selects them by
 # setting TARGET_KERNEL_ACK := true in its device.mk (before inheriting
-# common.mk) and pointing TARGET_PREBUILT_KERNEL at its Image.gz-dtb.
+# common.mk), adding its config fragment to TARGET_KERNEL_CONFIG and naming
+# its dtb in BOARD_KERNEL_APPEND_DTBS.
 
 ifeq ($(TARGET_KERNEL_ACK),true)
 
-# The kernel is the prebuilt TARGET_PREBUILT_KERNEL, never built from source.
-# The 4.19 tree is only the source of the UAPI headers the userspace is built
-# against (linux/msm_kgsl.h, linux/msm_ipa.h...): the 6.12 tree is not in the
-# manifest and those headers are the ones the vendor blobs were made for.
-TARGET_KERNEL_SOURCE := kernel/motorola/sdm660
-TARGET_KERNEL_CONFIG := vendor/sdm660-perf_defconfig
-TARGET_FORCE_PREBUILT_KERNEL := true
-TARGET_KERNEL_VERSION := 6.12
+# Built from source, also the source of the userspace UAPI headers
+TARGET_KERNEL_SOURCE := kernel/motorola/sdm660-6.12
+TARGET_KERNEL_CONFIG := gki_defconfig
+BOARD_KERNEL_IMAGE_NAME := Image.gz
+# The AutoFDO profile in the tree is GKI's, recorded on another kernel: with
+# it clang spends tens of minutes on some files. Build without one, as the
+# tested kernels were.
+TARGET_KERNEL_CLANG_AUTOFDO_PROFILE := none
 
 # The 4.19 parameters (lpm_levels, service_locator, ehci-hcd.park) do not
 # exist there.

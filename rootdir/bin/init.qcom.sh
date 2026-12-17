@@ -127,7 +127,11 @@ start_msm_irqbalance660()
 		    "317" | "321" | "324" | "325" | "326" | "336" | "345" | "346" | "360" | "393")
 			start vendor.msm_irqbalance;;
 		    "318" | "327" | "385")
-			start vendor.msm_irqbl_sdm630;;
+			# persist.vendor.irqbalance.disable=1 leaves every
+			# interrupt on CPU0: its IRQ numbers are 4.19's
+			if [ "$(getprop persist.vendor.irqbalance.disable)" != "1" ]; then
+				start vendor.msm_irqbl_sdm630
+			fi;;
 		esac
 	fi
 }

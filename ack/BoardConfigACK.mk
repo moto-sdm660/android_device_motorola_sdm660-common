@@ -32,6 +32,10 @@ BOARD_KERNEL_CMDLINE += firmware_class.path=/vendor/firmware
 BOARD_KERNEL_CMDLINE += cpuidle_psci_domain.hold_domain_states=1
 # The splash framebuffer is Android's screen: keep the kernel console off it
 BOARD_KERNEL_CMDLINE += fbcon=map:9 loglevel=4
+# GKI zeroes every page and slab object it hands out (INIT_ON_ALLOC_DEFAULT_ON):
+# a hardening default that costs the A53s on every allocation, and that the
+# 4.19 kernel never had
+BOARD_KERNEL_CMDLINE += init_on_alloc=0
 
 # The kernel is new enough for the eBPF checks: no version override (netd
 # expects the behaviour of the real kernel and aborts with a fake 5.10)

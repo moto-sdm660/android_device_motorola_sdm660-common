@@ -2465,6 +2465,33 @@ esac
 
 case "$target" in
     "sdm660")
+      if [ -d /sys/module/clk_cpu_osm_660 ]; then
+        # Android Common Kernel (6.x/7.x): mainline schedutil and PELT, no
+        # WALT, cpu_boost or bw_hwmon. perf cluster = CPU0-3, pwr = CPU4-7.
+        for p in 0 4
+        do
+            echo "schedutil" > /sys/devices/system/cpu/cpufreq/policy$p/scaling_governor
+            # 2 ms by default (100 us transition latency): react within a frame
+            echo 500 > /sys/devices/system/cpu/cpufreq/policy$p/schedutil/rate_limit_us
+        done
+        echo 787200 > /sys/devices/system/cpu/cpufreq/policy0/scaling_min_freq
+        echo 614400 > /sys/devices/system/cpu/cpufreq/policy4/scaling_min_freq
+
+        # PELT half-life 8 ms instead of 32 ms: utilization follows a task
+        # that wakes up to draw a frame about as fast as WALT did
+        echo 4 > /proc/sys/kernel/sched_pelt_multiplier
+
+        # No 80 % cap on the system group: SurfaceFlinger composes there
+        echo max > /dev/cpuctl/system/cpu.uclamp.max
+
+        # msm_irqbalance stays off here (its IRQ numbers are 4.19's): keep the
+        # interrupts on the power cluster, away from the UI threads
+        echo f0 > /proc/irq/default_smp_affinity
+        for irq in /proc/irq/*/smp_affinity
+        do
+            echo f0 > $irq 2> /dev/null
+        done
+      else
         # EAS/WALT with schedutil on the 4.19 kernel.
         # perf cluster = CPU0-3 (787.2 MHz - 2.38 GHz), pwr cluster = CPU4-7
         # (614.4 MHz - 1.84 GHz).
@@ -2525,6 +2552,7 @@ case "$target" in
         echo N > /sys/module/lpm_levels/system/perf/perf-l2-dynret/idle_enabled
         # Allow low power modes, which the kernel command line disables until boot
         echo 0 > /sys/module/lpm_levels/parameters/sleep_disabled
+      fi
     ;;
 esac
 

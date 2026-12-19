@@ -12,3 +12,7 @@ vendor.gralloc.enable_fb_ubwc=0
 # plane to the RGB0 pipe, which scans out black here; the plane keeps it until
 # the next modeset. Scale on the GPU so the plane never asks for a scaler.
 vendor.hwc.drm.scale_with_gpu=1
+# msm_irqbalance knows the 4.19 IRQ numbers: on 6.x/7.x it moves the timer and
+# RPM interrupts it means to leave alone (and is the suspect of the random 7.3
+# boot hangs). post_boot keeps the interrupts on the power cluster instead.
+persist.vendor.irqbalance.disable=1

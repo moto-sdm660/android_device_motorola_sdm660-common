@@ -13,6 +13,14 @@ service display-color-hal-1-0 /system/bin/true
     disabled
     oneshot
 
+# mm-pp-dpps (display post-processing) needs the mdss framebuffer too: on
+# drm/msm it exits right away and init restarts it every 5 s, forever
+service vendor.ppd /system/bin/true
+    override
+    class late_start
+    disabled
+    oneshot
+
 # RenderEngine renders with GL whatever the build.prop files say
 on early-init
     setprop debug.renderengine.backend skiaglthreaded

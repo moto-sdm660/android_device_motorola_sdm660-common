@@ -37,6 +37,11 @@ BOARD_KERNEL_CMDLINE += fbcon=map:9 loglevel=4
 # 4.19 kernel never had
 BOARD_KERNEL_CMDLINE += init_on_alloc=0
 
+# DEBUG (hang diagnosis kit, drop for release): keep the consoles, ramoops
+# included, through suspend, and let every level reach them, so the last
+# lines before a hang survive in pstore. Later loglevel= wins.
+BOARD_KERNEL_CMDLINE += no_console_suspend loglevel=8 pm_debug_messages
+
 # The kernel is new enough for the eBPF checks: no version override (netd
 # expects the behaviour of the real kernel and aborts with a fake 5.10)
 TARGET_PRODUCT_PROP := $(filter-out %/sdm660-common/product.prop,$(TARGET_PRODUCT_PROP))

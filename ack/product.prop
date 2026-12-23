@@ -5,3 +5,7 @@ ro.telephony.block_binder_thread_on_incoming_calls=false
 debug.renderengine.backend=skiaglthreaded
 debug.hwui.renderer=skiagl
 ro.hwui.use_vulkan=false
+
+# DEBUG (drop for release): adb over Wi-Fi from boot, since USB does not come
+# back after a suspend. Still needs an authorized adb key.
+persist.adb.tcp.port=5555

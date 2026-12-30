@@ -37,6 +37,10 @@ BOARD_KERNEL_CMDLINE += fbcon=map:9 loglevel=4
 # 4.19 kernel never had
 BOARD_KERNEL_CMDLINE += init_on_alloc=0
 
+# The recovery draws 32-bit pixels, but without a format minui allocates 16-bit
+# DRM buffers (4.19 has no DRM and falls back to fbdev, with its own format)
+TARGET_RECOVERY_PIXEL_FORMAT := RGBX_8888
+
 # The kernel is new enough for the eBPF checks: no version override (netd
 # expects the behaviour of the real kernel and aborts with a fake 5.10)
 TARGET_PRODUCT_PROP := $(filter-out %/sdm660-common/product.prop,$(TARGET_PRODUCT_PROP))

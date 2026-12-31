@@ -32,7 +32,11 @@
          This mechanism allows the host to remain in suspend state and the dongle to actively
          scan and wake the host when a configured SSID is detected by the dongle. This chipset
          capability can provide power savings when wifi needs to be always kept on. -->
-    <bool translatable="false" name="config_wifi_background_scan_support">true</bool>
+    <bool translatable="false" name="config_wifi_background_scan_support">false</bool>
+
+    <!-- Boolean indicating whether Sw PNO is enabled. ath10k only scans on its own while the
+         system is suspended, so let the framework do it. -->
+    <bool translatable="false" name="config_wifiSwPnoEnabled">true</bool>
 
     <!-- True if the firmware supports connected MAC randomization -->
     <bool name="config_wifi_connected_mac_randomization_supported">true</bool>
